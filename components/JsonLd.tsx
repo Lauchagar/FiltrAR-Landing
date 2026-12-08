@@ -18,7 +18,7 @@ export default function JsonLd() {
         },
         contactPoint: {
           '@type': 'ContactPoint',
-          telephone: '+54-9-11-5126-7426',
+          telephone: '+54-9-11-7823-8318',
           contactType: 'sales',
           email: 'filtrargentinabombillas@gmail.com',
           availableLanguage: 'Spanish',
@@ -43,7 +43,7 @@ export default function JsonLd() {
         description:
           'Fábrica y distribuidora mayorista de bombillas para mate. Acero inoxidable 304 de primera calidad. Pedido mínimo 50 unidades. Envíos a todo el país.',
         url: 'https://filtrargentina.cloud',
-        telephone: '+54-9-11-5126-7426',
+        telephone: '+54-9-11-7823-8318',
         email: 'filtrargentinabombillas@gmail.com',
         priceRange: '$$',
         image: 'https://filtrargentina.cloud/hero.webp',

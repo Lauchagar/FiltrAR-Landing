@@ -1,5 +1,5 @@
 const WA_COMBO =
-  'https://wa.me/5491151267426?text=Hola!%20Quiero%20armar%20un%20combo%20surtido%20de%20bombillas.%20%C2%BFMe%20pod%C3%A9s%20enviar%20el%20cat%C3%A1logo?'
+  'https://wa.me/5491178238318?text=Hola!%20Quiero%20armar%20un%20combo%20surtido%20de%20bombillas.%20%C2%BFMe%20pod%C3%A9s%20enviar%20el%20cat%C3%A1logo?'
 
 const WA_ICON = (
   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">

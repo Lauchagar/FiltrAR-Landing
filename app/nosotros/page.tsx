@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 }
 
 const WA_PRECIOS =
-  'https://wa.me/5491151267426?text=Hola!%20Quiero%20conocer%20m%C3%A1s%20sobre%20sus%20productos%20y%20solicitar%20el%20cat%C3%A1logo%20mayorista'
+  'https://wa.me/5491178238318?text=Hola!%20Quiero%20conocer%20m%C3%A1s%20sobre%20sus%20productos%20y%20solicitar%20el%20cat%C3%A1logo%20mayorista'
 
 const PILARES = [
   {

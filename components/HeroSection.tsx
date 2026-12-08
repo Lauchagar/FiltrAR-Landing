@@ -1,5 +1,5 @@
 const WA_PRECIOS =
-  'https://wa.me/5491151267426?text=Hola!%20Quiero%20solicitar%20la%20lista%20de%20precios%20mayoristas'
+  'https://wa.me/5491178238318?text=Hola!%20Quiero%20solicitar%20la%20lista%20de%20precios%20mayoristas'
 
 const WA_ICON_SM = (
   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 const WA_LINK =
-  'https://wa.me/5491151267426?text=Hola!%20Quiero%20solicitar%20el%20cat%C3%A1logo%20de%20precios%20mayoristas'
+  'https://wa.me/5491178238318?text=Hola!%20Quiero%20solicitar%20el%20cat%C3%A1logo%20de%20precios%20mayoristas'
 
 export default function Footer() {
   return (
@@ -42,13 +42,13 @@ export default function Footer() {
               filtrargentinabombillas@gmail.com
             </a>
             <a
-              href="tel:+5491151267426"
+              href="tel:+5491178238318"
               className="inline-flex items-center gap-2 text-stone-400 hover:text-brand-400 text-sm transition-colors"
             >
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
               </svg>
-              +54 9 11 5126-7426
+              +54 9 11 7823-8318
             </a>
           </div>
 

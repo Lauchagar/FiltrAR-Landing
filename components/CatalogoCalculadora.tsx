@@ -6,7 +6,7 @@ import PriceModal, { type ItemActualizado } from './PriceModal'
 import ImagenCarousel from './ImagenCarousel'
 
 const MIN_UNIDADES = 50
-const WA_NUMBER = '5491151267426'
+const WA_NUMBER = '5491178238318'
 
 function formatARS(n: number) {
   return n.toLocaleString('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 })

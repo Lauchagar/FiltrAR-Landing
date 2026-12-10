@@ -1,0 +1,53 @@
+# AGENTS.md — FiltrAR (filtrar-next)
+
+## Sistema
+Sitio mayorista de bombillas para mate (prod: https://filtrargentina.cloud, deploy en Vercel desde `main`).
+Next.js 16 App Router + React 19 + TypeScript strict + Tailwind v4. Sin base de datos propia: los productos y precios vienen de **Baserow** (API REST) vía `lib/baserow.ts`. El pedido se arma en el catálogo (mínimo 50 u. en total) y se envía como mensaje prearmado por **WhatsApp** (`wa.me`); no hay checkout ni auth.
+
+## Comandos
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # verificación principal (type-check + build); correr antes de commitear
+npm run lint     # eslint (config flat: eslint.config.mjs)
+npm start        # sirve el build
+node compress-images.mjs   # opcional: comprime public/ → public/_compressed/ (requiere `npm i -D sharp`, no está en package.json)
+```
+No hay tests. Validar con `build` + `lint` y revisando `/`, `/catalogo`, `/nosotros` en el navegador.
+
+## Env (`.env.local`, ver `.env.local.example`)
+- `BASEROW_TOKEN`, `BASEROW_TABLE_ID` — solo servidor. Sin ellas `/catalogo` muestra estado de error.
+
+## Mapa
+```
+app/
+  layout.tsx            metadata SEO global, fuente Inter, JSON-LD
+  page.tsx              landing (compone secciones de components/)
+  catalogo/page.tsx     server: fetch Baserow + lee imágenes de public/productos; ?p=<id> resalta producto; revalidate=60
+  nosotros/page.tsx     página estática
+  api/precios           GET  → ProductoPublico[] (revalidate 60)
+  api/verificar-precio  POST {items:[{id,nombre,cantidad,precioVisto}]} → {ok} | {ok:false,itemsActualizados} | 409 si id no existe
+  sitemap.ts, robots.ts agregar acá toda página nueva
+components/             un componente por archivo, PascalCase, export default
+  CatalogoCalculadora   carrito + verificación de precio + link WhatsApp (client)
+  CombosCalculadora     variante combos (client, usa /api/precios)
+  PriceModal            modal cuando cambió un precio
+lib/baserow.ts          tipos Baserow, fetchProductos() (server-only), toPublico()
+public/productos/PNNN/  imágenes por producto: carpeta = id Baserow con padding 3 (id 4 → P004); archivos 1.webp, 2.webp… (orden numérico = orden del carrusel)
+```
+
+## Convenciones
+- Código, nombres, comentarios, UI y commits en **español** (es-AR, voseo: "Armá", "Intentá").
+- Commits: Conventional Commits en español (`feat:`, `fix:`, `perf:`, `chore:`, `SEO:`, `assets:`).
+- Estilo: comillas simples, sin punto y coma (salvo archivos generados por create-next-app), imports con alias `@/`.
+- Server Components por defecto; `'use client'` solo en componentes interactivos.
+- **Seguridad de precios:** nunca enviar al cliente `Costo_Proveedor` ni `Margen_Ganancia`. Todo dato de Baserow pasa por `toPublico()`. `fetchProductos()` nunca desde un Client Component.
+- Precios: `Number(...)` al leer de Baserow; formatear con `toLocaleString('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 })`.
+- Imágenes: WebP comprimido, `next/image` con `sizes`; `priority`/`fetchPriority="high"` solo above-the-fold, resto lazy.
+- Constantes de negocio duplicadas en varios archivos (buscar y cambiar en todos):
+  - Número WhatsApp `5491178238318` → `grep -rn 5491178238318 app components`
+  - `MIN_UNIDADES = 50` y textos "50 unidades" en componentes y metadata.
+  - URL base `https://filtrargentina.cloud` en `layout.tsx`, `sitemap.ts`, `robots.ts`, metadata de páginas.
+
+## Ignorar
+`node_modules/`, `.next/`, `out/`, `build/`, `.vercel/`, `next-env.d.ts`, `package-lock.json` (no editar a mano), `public/_compressed/` y `public/_originals/` (salidas del script), `public/{file,globe,next,vercel,window}.svg` (restos del template). No leer ni commitear `.env.local`.

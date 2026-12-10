@@ -1,7 +1,6 @@
-import fs from 'fs'
-import path from 'path'
 import Link from 'next/link'
 import { fetchProductos, toPublico, ProductoPublico } from '@/lib/baserow'
+import { getImagenesProducto } from '@/lib/imagenes'
 import ImagenCarousel from '@/components/ImagenCarousel'
 
 function formatARS(n: number) {
@@ -9,27 +8,6 @@ function formatARS(n: number) {
 }
 
 const DESTACADOS_IDS = [1, 3, 5]
-const IMAGEN_FALLBACK = '/productos/P001/chata17.webp'
-
-function getImagenesProducto(id: number): string[] {
-  const carpeta = `P${String(id).padStart(3, '0')}`
-  const dirPath = path.join(process.cwd(), 'public', 'productos', carpeta)
-  try {
-    const archivos = fs
-      .readdirSync(dirPath)
-      .filter((f) => !f.startsWith('.'))
-      .sort((a, b) => {
-        const na = parseInt(path.parse(a).name, 10)
-        const nb = parseInt(path.parse(b).name, 10)
-        if (!isNaN(na) && !isNaN(nb)) return na - nb
-        return a.localeCompare(b)
-      })
-    if (archivos.length > 0) return archivos.map((f) => `/productos/${carpeta}/${f}`)
-  } catch {
-    // carpeta no existe
-  }
-  return [IMAGEN_FALLBACK]
-}
 
 export default async function ModelosDestacados() {
   let destacados: ProductoPublico[] = []

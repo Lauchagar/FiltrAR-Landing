@@ -22,17 +22,19 @@ No hay tests. Validar con `build` + `lint` y revisando `/`, `/catalogo`, `/nosot
 ```
 app/
   layout.tsx            metadata SEO global, fuente Inter, JSON-LD
-  page.tsx              landing (compone secciones de components/)
-  catalogo/page.tsx     server: fetch Baserow + lee imágenes de public/productos; ?p=<id> resalta producto; revalidate=60
+  page.tsx              landing (compone secciones de components/); ISR revalidate=60
+  catalogo/page.tsx     server: fetch Baserow + imágenes; ISR revalidate=60 (no usar searchParams: la volvería dinámica)
   nosotros/page.tsx     página estática
-  api/precios           GET  → ProductoPublico[] (revalidate 60)
+  api/precios           GET  → ProductoPublico[] (revalidate 60; hoy no la usa el front)
   api/verificar-precio  POST {items:[{id,nombre,cantidad,precioVisto}]} → {ok} | {ok:false,itemsActualizados} | 409 si id no existe
   sitemap.ts, robots.ts agregar acá toda página nueva
 components/             un componente por archivo, PascalCase, export default
-  CatalogoCalculadora   carrito + verificación de precio + link WhatsApp (client)
-  CombosCalculadora     variante combos (client, usa /api/precios)
+  CatalogoCalculadora   carrito + verificación de precio + link WhatsApp (client); lee ?p=<id> de window.location para resaltar
+  ModelosDestacados     server: 3 productos fijos (DESTACADOS_IDS) en la home
   PriceModal            modal cuando cambió un precio
-lib/baserow.ts          tipos Baserow, fetchProductos() (server-only), toPublico()
+lib/baserow.ts          tipos Baserow, fetchProductos({ fresco? }) (server-only), toPublico()
+                        por defecto cacheado 60 s; { fresco: true } = no-store, solo para verificar-precio
+lib/imagenes.ts         getImagenesProducto(id) (server-only, lee public/productos), IMAGEN_FALLBACK
 public/productos/PNNN/  imágenes por producto: carpeta = id Baserow con padding 3 (id 4 → P004); archivos 1.webp, 2.webp… (orden numérico = orden del carrusel)
 ```
 
@@ -50,4 +52,4 @@ public/productos/PNNN/  imágenes por producto: carpeta = id Baserow con padding
   - URL base `https://filtrargentina.cloud` en `layout.tsx`, `sitemap.ts`, `robots.ts`, metadata de páginas.
 
 ## Ignorar
-`node_modules/`, `.next/`, `out/`, `build/`, `.vercel/`, `next-env.d.ts`, `package-lock.json` (no editar a mano), `public/_compressed/` y `public/_originals/` (salidas del script), `public/{file,globe,next,vercel,window}.svg` (restos del template). No leer ni commitear `.env.local`.
+`node_modules/`, `.next/`, `out/`, `build/`, `.vercel/`, `next-env.d.ts`, `package-lock.json` (no editar a mano), `public/_compressed/` y `public/_originals/` (salidas del script). No leer ni commitear `.env.local`.

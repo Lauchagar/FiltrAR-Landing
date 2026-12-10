@@ -8,6 +8,9 @@ import CtaFinal from '@/components/CtaFinal'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
 
+// ISR: ModelosDestacados lee Baserow; la página se regenera como máximo cada 60 s
+export const revalidate = 60
+
 export default function HomePage() {
   return (
     <>

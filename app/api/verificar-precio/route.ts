@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Fetch fresco — sin caché para garantizar precios del instante exacto
-    const productos = await fetchProductos()
+    const productos = await fetchProductos({ fresco: true })
     const mapaPrecios = new Map(productos.map((p) => [p.id, Number(p.Precio_Venta)]))
 
     const itemsDesactualizados: ItemActualizado[] = []

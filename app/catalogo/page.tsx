@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
-import fs from 'fs'
-import path from 'path'
 import Link from 'next/link'
 import { fetchProductos, toPublico, type ProductoPublico } from '@/lib/baserow'
+import { getImagenesProducto } from '@/lib/imagenes'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
@@ -23,39 +22,11 @@ export const metadata: Metadata = {
   },
 }
 
+// ISR: la página se regenera como máximo cada 60 s (debe ser un literal).
+// El producto resaltado (?p=<id>) se lee en el cliente para no volverla dinámica.
 export const revalidate = 60
 
-
-const IMAGEN_FALLBACK = '/productos/P001/chata17.webp'
-
-function getImagenesProducto(id: number): string[] {
-  const carpeta = `P${String(id).padStart(3, '0')}`
-  const dirPath = path.join(process.cwd(), 'public', 'productos', carpeta)
-  try {
-    const archivos = fs
-      .readdirSync(dirPath)
-      .filter((f) => !f.startsWith('.'))
-      .sort((a, b) => {
-        const na = parseInt(path.parse(a).name, 10)
-        const nb = parseInt(path.parse(b).name, 10)
-        if (!isNaN(na) && !isNaN(nb)) return na - nb
-        return a.localeCompare(b)
-      })
-    if (archivos.length > 0) return archivos.map((f) => `/productos/${carpeta}/${f}`)
-  } catch {
-    // carpeta no existe
-  }
-  return [IMAGEN_FALLBACK]
-}
-
-export default async function CatalogoPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ p?: string }>
-}) {
-  const params = await searchParams
-  const highlightId = params.p ? Number(params.p) : undefined
-
+export default async function CatalogoPage() {
   let productos: ProductoPublico[] = []
   let error = false
 
@@ -110,7 +81,7 @@ export default async function CatalogoPage({
 
           {/* Grilla interactiva */}
           {!error && productos.length > 0 && (
-            <CatalogoCalculadora productos={productos} imagenes={imagenes} highlightId={highlightId} />
+            <CatalogoCalculadora productos={productos} imagenes={imagenes} />
           )}
 
           {!error && productos.length === 0 && (

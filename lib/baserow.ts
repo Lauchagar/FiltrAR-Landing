@@ -30,11 +30,21 @@ interface BaserowResponse {
 // Función central de fetch — solo para uso en Server (API routes)
 // ──────────────────────────────────────────────────────────────────────
 
+/** Segundos que se reutiliza la respuesta de Baserow para mostrar el catálogo */
+export const REVALIDATE_SEGUNDOS = 60
+
 /**
  * Trae todos los productos desde Baserow usando las variables de entorno
  * del servidor. Nunca llamar desde un Client Component.
+ *
+ * Por defecto usa la caché de Next (se renueva cada REVALIDATE_SEGUNDOS), así
+ * las páginas se sirven sin consultar Baserow en cada visita. Pasá
+ * `{ fresco: true }` solo cuando hace falta el precio del instante exacto
+ * (verificación del pedido).
  */
-export async function fetchProductos(): Promise<ProductoBaserow[]> {
+export async function fetchProductos(
+  { fresco = false }: { fresco?: boolean } = {}
+): Promise<ProductoBaserow[]> {
   const token = process.env.BASEROW_TOKEN
   const tableId = process.env.BASEROW_TABLE_ID
 
@@ -49,7 +59,9 @@ export async function fetchProductos(): Promise<ProductoBaserow[]> {
       Authorization: `Token ${token}`,
       'Content-Type': 'application/json',
     },
-    cache: 'no-store',
+    ...(fresco
+      ? { cache: 'no-store' as const }
+      : { next: { revalidate: REVALIDATE_SEGUNDOS } }),
   })
 
   if (!res.ok) {

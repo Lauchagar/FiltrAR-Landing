@@ -45,10 +45,9 @@ const WA_ICON = (
 interface Props {
   productos: ProductoPublico[]
   imagenes: Record<number, string[]>
-  highlightId?: number
 }
 
-export default function CatalogoCalculadora({ productos, imagenes, highlightId }: Props) {
+export default function CatalogoCalculadora({ productos, imagenes }: Props) {
   const [cantidades, setCantidades] = useState<Record<number, number>>(
     () => Object.fromEntries(productos.map((p) => [p.id, 0]))
   )
@@ -72,8 +71,11 @@ export default function CatalogoCalculadora({ productos, imagenes, highlightId }
     return () => observer.disconnect()
   }, [])
 
-  // Scroll al producto destacado y animar su borde
+  // Scroll al producto destacado (?p=<id>) y animar su borde.
+  // Se lee de window.location (no de searchParams/useSearchParams) para que
+  // /catalogo siga siendo estática con ISR y sin Suspense.
   useEffect(() => {
+    const highlightId = Number(new URLSearchParams(window.location.search).get('p'))
     if (!highlightId) return
     const card = cardRefs.current.get(highlightId)
     if (!card) return
@@ -83,7 +85,7 @@ export default function CatalogoCalculadora({ productos, imagenes, highlightId }
       card.addEventListener('animationend', () => card.classList.remove('card-highlight'), { once: true })
     }, 300)
     return () => clearTimeout(timeout)
-  }, [highlightId])
+  }, [])
 
   const toggleExpanded = useCallback((id: number) => {
     setExpandedIds((prev) => {

@@ -35,6 +35,8 @@ components/             un componente por archivo, PascalCase, export default
 lib/baserow.ts          tipos Baserow, fetchProductos({ fresco? }) (server-only), toPublico()
                         por defecto cacheado 60 s; { fresco: true } = no-store, solo para verificar-precio
 lib/imagenes.ts         getImagenesProducto(id) (server-only, lee public/productos), IMAGEN_FALLBACK
+lib/analytics.ts        GA_ID de GA4, trackEvento(), trackPedidoWhatsApp() (evento generate_lead al enviar pedido)
+components/GoogleAnalytics.tsx  carga gtag solo si VERCEL_ENV === 'production' (en local/preview no hay tracking)
 public/productos/PNNN/  imágenes por producto: carpeta = id Baserow con padding 3 (id 4 → P004); archivos 1.webp, 2.webp… (orden numérico = orden del carrusel)
 ```
 

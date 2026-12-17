@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ProductoPublico } from '@/lib/baserow'
+import { trackPedidoWhatsApp } from '@/lib/analytics'
 import PriceModal, { type ItemActualizado } from './PriceModal'
 import ImagenCarousel from './ImagenCarousel'
 
@@ -142,7 +143,7 @@ export default function CatalogoCalculadora({ productos, imagenes }: Props) {
       }
 
       if (data.ok) {
-        window.open(buildWhatsAppURL(productosActuales, cantidades), '_blank')
+        enviarPorWhatsApp(productosActuales)
       } else {
         setModalItems(data.itemsActualizados)
       }
@@ -160,7 +161,13 @@ export default function CatalogoCalculadora({ productos, imagenes }: Props) {
     })
     setProductosActuales(actualizados)
     setModalItems(null)
-    window.open(buildWhatsAppURL(actualizados, cantidades), '_blank')
+    enviarPorWhatsApp(actualizados)
+  }
+
+  // Abre WhatsApp con el pedido y lo registra en GA4 como oportunidad de venta
+  function enviarPorWhatsApp(lista: ProductoPublico[]) {
+    trackPedidoWhatsApp(lista.map((p) => ({ precio: p.precio, cantidad: cantidades[p.id] ?? 0 })))
+    window.open(buildWhatsAppURL(lista, cantidades), '_blank')
   }
 
   const showFixed = totalUnidades > 0 && !staticInView

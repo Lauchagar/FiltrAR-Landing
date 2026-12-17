@@ -43,6 +43,7 @@ export default function WhatsAppFloat() {
   return (
     <a
       href={WA_LINK}
+      data-ubicacion="boton_flotante"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"

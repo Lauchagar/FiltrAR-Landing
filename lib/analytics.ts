@@ -17,6 +17,15 @@ export function trackEvento(nombre: string, params: Record<string, unknown> = {}
   window.gtag?.('event', nombre, params)
 }
 
+/**
+ * Clic en cualquier link de WhatsApp (pedir catálogo, consultas).
+ * `ubicacion` sale del atributo data-ubicacion del link (navbar, hero, footer…).
+ * El pedido armado en el catálogo no pasa por acá: usa trackPedidoWhatsApp.
+ */
+export function trackContactoWhatsApp(ubicacion: string, texto: string) {
+  trackEvento('contacto_whatsapp', { ubicacion, texto })
+}
+
 interface LineaPedido {
   precio: number
   cantidad: number

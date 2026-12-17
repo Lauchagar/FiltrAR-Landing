@@ -15,6 +15,7 @@ export default function CtaFinal() {
           <div className="mt-10">
             <a
               href={WA_LINK}
+              data-ubicacion="cta_final"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1fb855] text-white font-bold text-lg px-10 py-5 rounded-2xl transition-all hover:shadow-xl hover:shadow-[#25D366]/25 hover:-translate-y-0.5"

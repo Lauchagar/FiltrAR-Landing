@@ -66,6 +66,7 @@ export default function Navbar() {
               </a>
               <a
                 href={WA_LINK}
+                data-ubicacion="navbar"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 text-sm font-semibold px-5 py-2.5 rounded-lg transition-all hover:shadow-lg hover:shadow-brand-400/20"
@@ -120,6 +121,7 @@ export default function Navbar() {
           ))}
           <a
             href={WA_LINK}
+            data-ubicacion="navbar_movil"
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}

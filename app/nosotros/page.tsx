@@ -197,6 +197,7 @@ export default function NosotrosPage() {
             <div className="flex flex-wrap justify-center gap-4 mt-8">
               <a
                 href={WA_PRECIOS}
+                data-ubicacion="nosotros"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 bg-brand-400 hover:bg-brand-500 text-surface-950 font-bold px-7 py-4 rounded-xl transition-all text-base shadow-lg shadow-brand-400/20"

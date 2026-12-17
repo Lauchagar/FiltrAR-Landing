@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import JsonLd from '@/components/JsonLd'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
+import WhatsAppTracker from '@/components/WhatsAppTracker'
 import { OG_BASE, OG_IMAGE } from '@/lib/seo'
 
 const inter = Inter({
@@ -80,6 +81,7 @@ export default function RootLayout({
         <JsonLd />
         {children}
         <GoogleAnalytics />
+        <WhatsAppTracker />
       </body>
     </html>
   )

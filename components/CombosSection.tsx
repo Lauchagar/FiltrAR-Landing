@@ -25,6 +25,7 @@ export default function CombosSection() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={WA_COMBO}
+              data-ubicacion="combos"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 bg-brand-400 hover:bg-brand-500 text-surface-950 font-bold px-6 py-3.5 rounded-xl transition-all hover:shadow-lg hover:shadow-brand-400/25 hover:-translate-y-0.5 text-sm"

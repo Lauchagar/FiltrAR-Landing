@@ -29,6 +29,7 @@ export default function HeroSection() {
             <div className="flex flex-wrap gap-4">
               <a
                 href={WA_PRECIOS}
+                data-ubicacion="hero"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 bg-brand-400 hover:bg-brand-500 text-surface-950 font-bold px-7 py-4 rounded-xl transition-all hover:shadow-xl hover:shadow-brand-400/25 hover:-translate-y-0.5 text-base"

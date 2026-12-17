@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import JsonLd from '@/components/JsonLd'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
+import { OG_BASE, OG_IMAGE } from '@/lib/seo'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -39,28 +40,18 @@ export const metadata: Metadata = {
     canonical: BASE_URL,
   },
   openGraph: {
-    type: 'website',
-    locale: 'es_AR',
+    ...OG_BASE,
     url: BASE_URL,
-    siteName: 'FiltrAR Bombillas',
     title: 'FiltrAR | Bombillas para Mate por Mayor — Directo de Fábrica',
     description:
       'Venta mayorista de bombillas para mate en Argentina. Acero inoxidable 304 de primera calidad. Precios directos de fábrica. Pedido mínimo 50 unidades.',
-    images: [
-      {
-        url: '/hero.webp',
-        width: 1200,
-        height: 630,
-        alt: 'FiltrAR — Bombillas para mate por mayor en Argentina',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'FiltrAR | Bombillas para Mate por Mayor',
     description:
       'Venta mayorista de bombillas para mate. Acero inoxidable 304. Directo de fábrica. Envíos a todo el país.',
-    images: ['/hero.webp'],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,

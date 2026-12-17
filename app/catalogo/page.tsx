@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { fetchProductos, toPublico, type ProductoPublico } from '@/lib/baserow'
 import { getImagenesProducto } from '@/lib/imagenes'
+import { OG_BASE } from '@/lib/seo'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     canonical: 'https://filtrargentina.cloud/catalogo',
   },
   openGraph: {
+    ...OG_BASE,
     title: 'Catálogo de Bombillas para Mate por Mayor | FiltrAR',
     description:
       'Todos los modelos de bombillas para mate de FiltrAR. Acero inoxidable 304. Pedido mínimo 50 unidades. Envíos a todo el país.',

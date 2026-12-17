@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
+import { OG_BASE } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Sobre Nosotros | Fábrica de Bombillas desde 2010',
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     canonical: 'https://filtrargentina.cloud/nosotros',
   },
   openGraph: {
+    ...OG_BASE,
     title: 'Sobre Nosotros | FiltrAR — Pasión por el Mate e Industria Argentina',
     description:
       'Empresa familiar con más de 15 años fabricando bombillas para mate de alta calidad. Conocé nuestra historia y compromiso con el país.',

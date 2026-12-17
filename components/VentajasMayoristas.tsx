@@ -21,8 +21,8 @@ const ventajas = [
     titulo: 'Envíos a Todo el País',
     texto: (
       <>
-        Coordinamos con transportes y expresos de tu confianza. Recibí tu mercadería en{' '}
-        <strong className="text-white">aproximadamente 1 semana</strong>.
+        Enviamos por Correo Argentino o Vía Cargo. Preparamos tu pedido en{' '}
+        <strong className="text-white">10 días hábiles</strong>.
       </>
     ),
     icon: (

@@ -48,7 +48,7 @@ export default function Navbar() {
               />
             </a>
 
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-8">
               <a href={href('#combos')} className="text-sm text-stone-400 hover:text-brand-400 transition-colors">
                 Combos
               </a>
@@ -57,6 +57,9 @@ export default function Navbar() {
               </a>
               <a href={href('#como-funciona')} className="text-sm text-stone-400 hover:text-brand-400 transition-colors">
                 Cómo funciona
+              </a>
+              <a href={href('#preguntas-frecuentes')} className="text-sm text-stone-400 hover:text-brand-400 transition-colors">
+                Preguntas
               </a>
               <a href={href('#contacto')} className="text-sm text-stone-400 hover:text-brand-400 transition-colors">
                 Contacto
@@ -78,7 +81,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setMenuOpen(true)}
-              className="md:hidden text-white p-2"
+              className="lg:hidden text-white p-2"
               aria-label="Abrir menú"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -91,7 +94,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`mobile-menu fixed inset-y-0 right-0 w-72 bg-surface-800 z-50 md:hidden shadow-2xl ${menuOpen ? 'open' : ''
+        className={`mobile-menu fixed inset-y-0 right-0 w-72 bg-surface-800 z-50 lg:hidden shadow-2xl ${menuOpen ? 'open' : ''
           }`}
       >
         <div className="flex items-center justify-between p-4 border-b border-surface-600">
@@ -107,6 +110,7 @@ export default function Navbar() {
             { h: href('#combos'), label: 'Combos' },
             { h: '/catalogo', label: 'Catálogo' },
             { h: href('#como-funciona'), label: 'Cómo funciona' },
+            { h: href('#preguntas-frecuentes'), label: 'Preguntas frecuentes' },
             { h: href('#contacto'), label: 'Contacto' },
             { h: '/nosotros', label: 'Nosotros' },
           ].map(({ h, label }) => (
@@ -135,7 +139,7 @@ export default function Navbar() {
 
       {menuOpen && (
         <div
-          className="fixed inset-0 bg-black/60 z-40 md:hidden"
+          className="fixed inset-0 bg-black/60 z-40 lg:hidden"
           onClick={closeMenu}
         />
       )}

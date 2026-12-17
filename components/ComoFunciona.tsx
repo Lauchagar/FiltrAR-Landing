@@ -19,8 +19,8 @@ const pasos = [
     titulo: 'Recibí en tu local',
     texto: (
       <>
-        Tu pedido llega en aproximadamente{' '}
-        <strong className="text-white">1 semana</strong> a cualquier punto del país.
+        Preparamos tu pedido en{' '}
+        <strong className="text-white">10 días hábiles</strong> y lo enviamos a cualquier punto del país.
       </>
     ),
   },

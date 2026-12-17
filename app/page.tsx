@@ -4,6 +4,7 @@ import CombosSection from '@/components/CombosSection'
 import ModelosDestacados from '@/components/ModelosDestacados'
 import ComoFunciona from '@/components/ComoFunciona'
 import VentajasMayoristas from '@/components/VentajasMayoristas'
+import PreguntasFrecuentes from '@/components/PreguntasFrecuentes'
 import CtaFinal from '@/components/CtaFinal'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
@@ -21,6 +22,7 @@ export default function HomePage() {
         <ModelosDestacados />
         <ComoFunciona />
         <VentajasMayoristas />
+        <PreguntasFrecuentes />
         <CtaFinal />
       </main>
       <Footer />

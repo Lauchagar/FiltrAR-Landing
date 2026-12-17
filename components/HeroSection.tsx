@@ -73,7 +73,7 @@ export default function HeroSection() {
                 </svg>
               ),
               title: 'Envíos a todo el país',
-              sub: 'Entrega en aproximadamente 1 semana',
+              sub: 'Por Correo Argentino o Vía Cargo',
             },
             {
               icon: (

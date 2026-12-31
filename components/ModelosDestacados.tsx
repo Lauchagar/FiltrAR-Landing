@@ -25,7 +25,7 @@ export default async function ModelosDestacados() {
   if (destacados.length === 0) return null
 
   return (
-    <section id="catalogo" className="py-20 lg:py-28">
+    <section id="catalogo" className="py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold">Modelos Destacados</h2>
@@ -50,14 +50,14 @@ export default async function ModelosDestacados() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-surface-900/60 via-transparent to-transparent pointer-events-none" />
                 </div>
-                <div className="p-5">
+                <div className="p-6">
                   <h3 className="text-stone-300 text-base">{producto.nombre}</h3>
-                  <p className="text-white text-3xl font-semibold tracking-tight mt-1">
+                  <p className="text-white text-3xl font-semibold tracking-tight mt-2">
                     {formatARS(producto.precio)}
                     <span className="text-stone-400 text-base font-normal tracking-normal ml-2">por unidad</span>
                   </p>
                   <p className="text-stone-500 text-sm mt-2 leading-relaxed line-clamp-2">{producto.descripcion}</p>
-                  <p className="text-brand-400/70 text-xs mt-3 font-medium group-hover:text-brand-400 transition-colors">
+                  <p className="text-brand-400/70 text-xs mt-4 font-medium group-hover:text-brand-400 transition-colors">
                     Ver en catálogo →
                   </p>
                 </div>
@@ -69,7 +69,7 @@ export default async function ModelosDestacados() {
         <div className="mt-10 text-center">
           <a
             href="/catalogo"
-            className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-bold text-sm px-6 py-3 rounded-xl transition-all hover:shadow-lg hover:shadow-brand-400/25 hover:-translate-y-0.5 mb-6"
+            className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-bold text-sm px-6 py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-brand-400/25 hover:-translate-y-0.5 mb-6"
           >
             Ver catálogo completo y armar pedido
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,13 +80,9 @@ export default async function ModelosDestacados() {
             Tenemos <strong className="text-white">{destacados.length > 0 ? '6 modelos disponibles' : 'varios modelos'}</strong>. Pedí el catálogo completo
             y elegí los que mejor se vendan en tu zona.
           </p>
-          <div className="inline-flex items-center gap-2 mt-4 bg-surface-800/60 border border-surface-600/40 text-stone-500 text-xs px-4 py-2 rounded-full">
-            <svg className="w-3.5 h-3.5 text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            Todos los modelos son fabricados en{' '}
-            <span className="text-stone-300 font-medium mx-1">acero inoxidable 304</span> apto alimentario
-          </div>
+          <p className="text-stone-500 text-xs mt-4">
+            Todos fabricados en <span className="text-stone-300 font-medium">acero inoxidable 304</span> apto alimentario.
+          </p>
         </div>
       </div>
     </section>

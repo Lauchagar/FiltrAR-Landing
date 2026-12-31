@@ -11,14 +11,14 @@ export default function Footer() {
 
           {/* Marca */}
           <div>
-            <div className="mb-3">
+            <div className="mb-4">
               <img
                 src="/logo_nuevo.webp"
                 alt="FiltrAR"
                 className="h-9 w-auto object-contain"
               />
             </div>
-            <p className="text-stone-600 text-xs leading-relaxed max-w-[180px] mb-3">
+            <p className="text-stone-600 text-xs leading-relaxed max-w-[180px] mb-4">
               Fábrica y distribuidora mayorista de bombillas. Argentina.
             </p>
             <Link
@@ -30,8 +30,8 @@ export default function Footer() {
           </div>
 
           {/* Contacto */}
-          <div className="flex flex-col items-start sm:items-center gap-3">
-            <p className="text-stone-500 text-xs uppercase tracking-widest font-semibold mb-1">Contacto</p>
+          <div className="flex flex-col items-start sm:items-center gap-4">
+            <p className="text-stone-500 text-xs uppercase tracking-widest font-semibold mb-2">Contacto</p>
             <a
               href="mailto:filtrargentinabombillas@gmail.com"
               className="inline-flex items-center gap-2 text-stone-400 hover:text-brand-400 text-sm transition-colors"
@@ -53,8 +53,8 @@ export default function Footer() {
           </div>
 
           {/* CTA rápido */}
-          <div className="flex flex-col items-start sm:items-end gap-3">
-            <p className="text-stone-500 text-xs uppercase tracking-widest font-semibold mb-1">Mayoristas</p>
+          <div className="flex flex-col items-start sm:items-end gap-4">
+            <p className="text-stone-500 text-xs uppercase tracking-widest font-semibold mb-2">Mayoristas</p>
             <a
               href={WA_LINK}
               data-ubicacion="footer"
@@ -71,7 +71,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-surface-700/40 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="border-t border-surface-700/40 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-stone-700 text-xs">&copy; 2026 FiltrAR. Todos los derechos reservados.</p>
           <span className="text-stone-700 text-xs font-medium tracking-wide">
             Venta exclusiva mayorista &middot; Industria Argentina

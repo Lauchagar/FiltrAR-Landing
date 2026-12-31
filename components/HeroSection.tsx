@@ -9,7 +9,7 @@ const WA_ICON_SM = (
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 hero-gradient overflow-hidden">
+    <section className="relative min-h-screen flex items-center pt-16 hero-gradient overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="space-y-8">
@@ -23,7 +23,7 @@ export default function HeroSection() {
             <div>
               <p className="text-stone-400 text-lg">Pedido mínimo</p>
               <p className="text-8xl font-semibold leading-none tracking-tighter">
-                50<span className="text-3xl text-stone-400 tracking-tight ml-3">unidades</span>
+                50<span className="text-3xl text-stone-400 tracking-tight ml-2">unidades</span>
               </p>
             </div>
 
@@ -38,7 +38,7 @@ export default function HeroSection() {
                 data-ubicacion="hero"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 bg-brand-400 hover:bg-brand-500 text-surface-950 font-bold px-7 py-4 rounded-xl transition-all hover:shadow-xl hover:shadow-brand-400/25 hover:-translate-y-0.5 text-base"
+                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-bold px-8 py-4 rounded-xl transition-all hover:shadow-xl hover:shadow-brand-400/25 hover:-translate-y-0.5 text-base"
               >
                 {WA_ICON_SM}
                 Solicitar catálogo
@@ -102,14 +102,14 @@ export default function HeroSection() {
           ].map(({ icon, title, sub }) => (
             <div
               key={title}
-              className="flex items-center gap-4 bg-surface-800/60 border border-surface-600/50 rounded-2xl p-5 card-glow transition-all"
+              className="flex items-center gap-4 bg-surface-800/60 border border-surface-600/50 rounded-2xl p-6 card-glow transition-all"
             >
               <div className="flex-shrink-0 w-12 h-12 bg-brand-400/10 rounded-xl flex items-center justify-center">
                 {icon}
               </div>
               <div>
                 <p className="font-semibold text-white text-sm">{title}</p>
-                <p className="text-stone-500 text-xs mt-0.5">{sub}</p>
+                <p className="text-stone-500 text-xs">{sub}</p>
               </div>
             </div>
           ))}

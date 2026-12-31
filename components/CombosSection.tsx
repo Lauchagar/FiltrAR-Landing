@@ -9,7 +9,7 @@ const WA_ICON = (
 
 export default function CombosSection() {
   return (
-    <section id="combos" className="py-20 lg:py-24 border-t border-surface-700/40">
+    <section id="combos" className="py-16 lg:py-24 border-t border-surface-700/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-6">
           <h2 className="text-3xl sm:text-4xl font-bold leading-tight">
@@ -22,20 +22,20 @@ export default function CombosSection() {
             requisito es llegar a un{' '}
             <strong className="text-white">mínimo de 50 unidades en total</strong>.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href={WA_COMBO}
               data-ubicacion="combos"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 bg-brand-400 hover:bg-brand-500 text-surface-950 font-bold px-6 py-3.5 rounded-xl transition-all hover:shadow-lg hover:shadow-brand-400/25 hover:-translate-y-0.5 text-sm"
+              className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-bold px-6 py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-brand-400/25 hover:-translate-y-0.5 text-sm"
             >
               {WA_ICON}
               Armar mi combo por WhatsApp
             </a>
             <a
               href="/catalogo"
-              className="inline-flex items-center gap-2 text-stone-300 hover:text-brand-400 font-semibold px-4 py-3.5 transition-colors text-sm"
+              className="inline-flex items-center gap-2 text-stone-300 hover:text-brand-400 font-semibold px-4 py-4 transition-colors text-sm"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />

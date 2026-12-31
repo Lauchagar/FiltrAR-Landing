@@ -72,7 +72,7 @@ export default function Navbar() {
                 data-ubicacion="navbar"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 text-sm font-semibold px-5 py-2.5 rounded-lg transition-all hover:shadow-lg hover:shadow-brand-400/20"
+                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 text-sm font-semibold px-6 py-2 rounded-lg transition-all hover:shadow-lg hover:shadow-brand-400/20"
               >
                 {WA_ICON}
                 Pedir catálogo
@@ -129,7 +129,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
-            className="inline-flex items-center justify-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-semibold px-5 py-3 rounded-lg transition-all mt-2"
+            className="inline-flex items-center justify-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-semibold px-6 py-4 rounded-lg transition-all mt-2"
           >
             {WA_ICON}
             Pedir Precio

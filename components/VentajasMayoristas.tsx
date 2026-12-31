@@ -32,11 +32,11 @@ const ventajas = [
 
 export default function VentajasMayoristas() {
   return (
-    <section className="py-20 lg:py-28 border-t border-surface-700/50">
+    <section className="py-16 lg:py-24 border-t border-surface-700/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold">¿Por qué elegirnos?</h2>
-          <p className="text-stone-500 mt-3 text-lg">
+          <p className="text-stone-500 mt-4 text-lg">
             Somos fábrica. Eso significa mejores precios y márgenes para vos.
           </p>
         </div>

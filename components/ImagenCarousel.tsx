@@ -8,9 +8,11 @@ interface Props {
   alt: string
   sizes?: string
   priority?: boolean
+  /** Lleva los puntos arriba cuando un panel tapa la parte de abajo de la foto */
+  puntosArriba?: boolean
 }
 
-export default function ImagenCarousel({ imagenes, alt, sizes, priority = false }: Props) {
+export default function ImagenCarousel({ imagenes, alt, sizes, priority = false, puntosArriba = false }: Props) {
   const [idx, setIdx] = useState(0)
   const total = imagenes.length
 
@@ -60,7 +62,7 @@ export default function ImagenCarousel({ imagenes, alt, sizes, priority = false 
           </button>
 
           {/* Indicadores */}
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+          <div className={`absolute ${puntosArriba ? 'top-4' : 'bottom-2'} left-1/2 -translate-x-1/2 flex gap-2 z-10`}>
             {imagenes.map((_, i) => (
               <button
                 key={i}

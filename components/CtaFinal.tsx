@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 const WA_LINK =
   'https://wa.me/5491178238318?text=Hola!%20Quiero%20solicitar%20el%20cat%C3%A1logo%20de%20precios%20mayoristas%20de%20bombillas'
 
@@ -5,11 +7,19 @@ export default function CtaFinal() {
   return (
     <section id="contacto" className="py-16 lg:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="cta-gradient border border-surface-600/50 rounded-3xl p-8 sm:p-12 lg:p-16 text-center">
+        <div className="relative isolate overflow-hidden rounded-3xl p-8 sm:p-12 lg:p-16 text-center">
+          <Image
+            src="/productos/P003/1.webp"
+            alt=""
+            fill
+            sizes="(max-width: 896px) 100vw, 832px"
+            className="object-cover -z-20"
+          />
+          <div className="absolute inset-0 -z-10 bg-surface-950/70" />
           <h2 className="text-titulo font-semibold">
             ¿Listo para aumentar tus ventas?
           </h2>
-          <p className="text-stone-400 text-cuerpo mt-6 max-w-2xl mx-auto">
+          <p className="text-stone-200 text-cuerpo mt-6 max-w-2xl mx-auto">
             Sumá productos de alta rotación y excelente margen a tu negocio hoy mismo.
           </p>
           <div className="mt-10">
@@ -26,7 +36,7 @@ export default function CtaFinal() {
               Contactar por WhatsApp
             </a>
           </div>
-          <p className="text-stone-400 text-nota mt-6">Respondemos en menos de 1 hora en días hábiles.</p>
+          <p className="text-stone-200 text-nota mt-6">Respondemos en menos de 1 hora en días hábiles.</p>
         </div>
       </div>
     </section>

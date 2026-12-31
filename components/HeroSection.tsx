@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 const WA_PRECIOS =
   'https://wa.me/5491178238318?text=Hola!%20Quiero%20solicitar%20la%20lista%20de%20precios%20mayoristas'
 
@@ -7,112 +9,79 @@ const WA_ICON_SM = (
   </svg>
 )
 
+const DATOS = [
+  { etiqueta: 'Envíos', valor: 'A todo el país', detalle: 'Por Correo Argentino o Vía Cargo' },
+  { etiqueta: 'Stock', valor: 'Permanente', detalle: 'Sin demoras en tu producción' },
+  { etiqueta: 'Rentabilidad', valor: 'Alta', detalle: 'Márgenes garantizados' },
+]
+
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center pt-16 hero-gradient overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="space-y-8">
+    <section className="relative isolate min-h-svh flex flex-col overflow-hidden">
+      {/* La foto ocupa toda la pantalla; en escritorio se funde con el fondo a la izquierda */}
+      <div className="hero-foto absolute inset-0 -z-10 lg:left-1/4">
+        <Image
+          src="/hero.webp"
+          alt="Seis modelos de bombillas de acero inoxidable para mate sobre una mesa de madera"
+          fill
+          priority
+          fetchPriority="high"
+          sizes="(min-width: 1024px) 75vw, 100vw"
+          className="object-cover"
+        />
+      </div>
 
-            <h1 className="text-titulo font-semibold tracking-tight">
-              Equipá tu local con las{' '}
-              <span className="text-brand-400">mejores bombillas</span> del mercado.
-            </h1>
+      <div className="flex-1 flex flex-col max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-24">
+        <div className="space-y-8 max-w-xl mb-24 lg:my-auto">
+          <h1 className="text-titulo font-semibold tracking-tight">
+            Equipá tu local con las{' '}
+            <span className="text-brand-300">mejores bombillas</span> del mercado.
+          </h1>
 
-            {/* El dato que decide la compra mayorista va primero y más grande */}
-            <div>
-              <p className="text-stone-400 text-cuerpo">Pedido mínimo</p>
-              <p className="text-dato font-semibold tracking-tighter">
-                50<span className="text-titulo text-stone-400 tracking-tight ml-2">unidades</span>
-              </p>
-            </div>
-
-            <p className="text-stone-400 text-cuerpo max-w-xl">
-              Venta directa de fábrica para distribuidores y comercios, en acero inoxidable 304 de
-              primera calidad. Surtí los modelos como quieras.
+          {/* El dato que decide la compra mayorista va primero y más grande */}
+          <div>
+            <p className="text-stone-200 text-cuerpo">Pedido mínimo</p>
+            <p className="text-dato font-semibold tracking-tighter">
+              50<span className="text-titulo text-stone-300 tracking-tight ml-2">unidades</span>
             </p>
+          </div>
+        </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+        <div className="mt-auto lg:mt-0 rounded-3xl bg-surface-800 p-6 lg:p-8 grid lg:grid-cols-2 gap-6 lg:gap-16 lg:items-center">
+          <dl className="grid grid-cols-3 divide-x divide-white/15 border-b lg:border-b-0 border-white/15 pb-6 lg:pb-0 lg:order-last">
+            {DATOS.map(({ etiqueta, valor, detalle }) => (
+              <div key={etiqueta} className="px-4 first:pl-0 last:pr-0">
+                <dt className="text-stone-300 text-nota">{etiqueta}</dt>
+                <dd className="text-white text-nota sm:text-cuerpo font-semibold">{valor}</dd>
+                <dd className="hidden sm:block text-stone-300 text-nota mt-2">{detalle}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="space-y-6">
+            <p className="text-stone-300 text-cuerpo">
+              Venta directa de fábrica para distribuidores y comercios. Acero inoxidable 304 de
+              primera calidad.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-4">
               <a
                 href={WA_PRECIOS}
                 data-ubicacion="hero"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-semibold px-8 py-4 rounded-xl transition-all hover:shadow-xl hover:shadow-brand-400/25 hover:-translate-y-0.5 text-cuerpo"
+                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-semibold px-6 py-4 rounded-xl transition-all hover:shadow-xl hover:shadow-brand-400/25 hover:-translate-y-0.5 text-cuerpo"
               >
                 {WA_ICON_SM}
                 Solicitar catálogo
               </a>
               <a
                 href="#catalogo"
-                className="inline-flex items-center text-stone-300 hover:text-brand-400 font-semibold px-4 py-4 transition-colors text-cuerpo"
+                className="inline-flex items-center text-white hover:text-brand-300 font-semibold px-2 py-4 transition-colors text-cuerpo"
               >
-                Ver modelos y precios
+                Ver modelos
               </a>
             </div>
           </div>
-
-          <div className="relative flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-md lg:max-w-lg">
-              <div className="absolute -inset-4 bg-gradient-to-br from-brand-400/20 via-transparent to-brand-700/10 rounded-3xl blur-2xl" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src='/hero.webp'
-                alt="Mate argentino con bombilla de acero inoxidable"
-                className="relative w-full h-auto rounded-2xl object-cover shadow-2xl shadow-black/50"
-                loading="eager"
-                fetchPriority="high"
-                width={1050}
-                height={1400}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Trust Bar */}
-        <div className="grid sm:grid-cols-3 gap-4 mt-16 lg:mt-24 pb-12">
-          {[
-            {
-              icon: (
-                <svg className="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
-                </svg>
-              ),
-              title: 'Envíos a todo el país',
-              sub: 'Por Correo Argentino o Vía Cargo',
-            },
-            {
-              icon: (
-                <svg className="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
-                </svg>
-              ),
-              title: 'Stock permanente',
-              sub: 'Sin demoras en tu producción',
-            },
-            {
-              icon: (
-                <svg className="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
-                </svg>
-              ),
-              title: 'Alta rentabilidad',
-              sub: 'Márgenes garantizados',
-            },
-          ].map(({ icon, title, sub }) => (
-            <div
-              key={title}
-              className="flex items-center gap-4 bg-surface-800/60 border border-surface-600/50 rounded-2xl p-6 card-glow transition-all"
-            >
-              <div className="flex-shrink-0 w-12 h-12 bg-brand-400/10 rounded-xl flex items-center justify-center">
-                {icon}
-              </div>
-              <div>
-                <p className="font-semibold text-white text-nota">{title}</p>
-                <p className="text-stone-400 text-nota">{sub}</p>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

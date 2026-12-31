@@ -39,27 +39,25 @@ export default async function ModelosDestacados() {
               <Link
                 key={producto.id}
                 href={`/catalogo?p=${producto.id}`}
-                className="product-card group bg-surface-800/60 border border-surface-600/50 rounded-2xl overflow-hidden card-glow transition-all hover:border-brand-400/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 block"
+                className="product-card group block rounded-3xl overflow-hidden bg-surface-800 transition-all hover:-translate-y-1"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-amber-900/30 to-surface-800">
+                <div className="relative aspect-[3/4] overflow-hidden">
                   <ImagenCarousel
                     imagenes={imagenes}
                     alt={producto.nombre}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    priority
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    puntosArriba
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-surface-900/60 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-surface-800 to-transparent to-30% pointer-events-none" />
                 </div>
-                <div className="p-6">
+                {/* El panel se monta sobre la foto sin tapar la bombilla */}
+                <div className="relative -mt-24 mx-4 mb-4 rounded-2xl bg-surface-700 p-4">
                   <h3 className="text-stone-300 text-cuerpo">{producto.nombre}</h3>
-                  <p className="text-white text-titulo font-semibold tracking-tight mt-2">
+                  <p className="text-white text-titulo font-semibold tracking-tight">
                     {formatARS(producto.precio)}
-                    <span className="text-stone-400 text-cuerpo font-normal tracking-normal ml-2">por unidad</span>
+                    <span className="text-stone-300 text-nota font-normal tracking-normal ml-2">por unidad</span>
                   </p>
-                  <p className="text-stone-400 text-nota mt-2 line-clamp-2">{producto.descripcion}</p>
-                  <p className="text-brand-400/70 text-nota mt-4 group-hover:text-brand-400 transition-colors">
-                    Ver en catálogo →
-                  </p>
+                  <p className="text-stone-300 text-nota mt-2 line-clamp-2">{producto.descripcion}</p>
                 </div>
               </Link>
             )

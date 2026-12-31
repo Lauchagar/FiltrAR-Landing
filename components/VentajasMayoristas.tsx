@@ -35,8 +35,8 @@ export default function VentajasMayoristas() {
     <section className="py-16 lg:py-24 border-t border-surface-700/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold">¿Por qué elegirnos?</h2>
-          <p className="text-stone-500 mt-4 text-lg">
+          <h2 className="text-titulo font-semibold">¿Por qué elegirnos?</h2>
+          <p className="text-stone-400 mt-4 text-cuerpo">
             Somos fábrica. Eso significa mejores precios y márgenes para vos.
           </p>
         </div>
@@ -47,12 +47,12 @@ export default function VentajasMayoristas() {
               key={titulo}
               className="bg-surface-800/40 border border-surface-600/30 rounded-2xl p-6 card-glow transition-all"
             >
-              <p className="text-4xl font-semibold tracking-tight text-white mb-4">
+              <p className="text-titulo font-semibold tracking-tight text-white mb-4">
                 {dato}
-                <span className="text-stone-400 text-base font-normal tracking-normal ml-2">{unidad}</span>
+                <span className="text-stone-400 text-cuerpo font-normal tracking-normal ml-2">{unidad}</span>
               </p>
-              <h3 className="font-semibold text-white mb-2">{titulo}</h3>
-              <p className="text-stone-500 text-sm leading-relaxed">{texto}</p>
+              <h3 className="text-cuerpo font-semibold text-white mb-2">{titulo}</h3>
+              <p className="text-stone-400 text-cuerpo">{texto}</p>
             </div>
           ))}
         </div>

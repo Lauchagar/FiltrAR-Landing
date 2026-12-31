@@ -21,6 +21,16 @@
 
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
+  /* Escala tipográfica de la landing: solo estos cuatro tamaños */
+  --text-dato: 5.5rem;      /* 88 px: el número que importa */
+  --text-dato--line-height: 5.5rem;
+  --text-titulo: clamp(2rem, 1.625rem + 1.5vw, 2.5rem);
+  --text-titulo--line-height: 1.2;
+  --text-cuerpo: 1.0625rem; /* 17 px */
+  --text-cuerpo--line-height: 1.5rem;
+  --text-nota: 0.8125rem;   /* 13 px */
+  --text-nota--line-height: 1.25rem;
+
   --animate-pulse-soft: pulseSoft 2s ease-in-out infinite;
 
   @keyframes pulseSoft {

@@ -49,22 +49,22 @@ export default function Navbar() {
             </a>
 
             <div className="hidden lg:flex items-center gap-8">
-              <a href={href('#combos')} className="text-sm text-stone-400 hover:text-brand-400 transition-colors">
+              <a href={href('#combos')} className="text-nota text-stone-400 hover:text-brand-400 transition-colors">
                 Combos
               </a>
-              <a href="/catalogo" className="text-sm text-stone-400 hover:text-brand-400 transition-colors">
+              <a href="/catalogo" className="text-nota text-stone-400 hover:text-brand-400 transition-colors">
                 Catálogo
               </a>
-              <a href={href('#como-funciona')} className="text-sm text-stone-400 hover:text-brand-400 transition-colors">
+              <a href={href('#como-funciona')} className="text-nota text-stone-400 hover:text-brand-400 transition-colors">
                 Cómo funciona
               </a>
-              <a href={href('#preguntas-frecuentes')} className="text-sm text-stone-400 hover:text-brand-400 transition-colors">
+              <a href={href('#preguntas-frecuentes')} className="text-nota text-stone-400 hover:text-brand-400 transition-colors">
                 Preguntas
               </a>
-              <a href={href('#contacto')} className="text-sm text-stone-400 hover:text-brand-400 transition-colors">
+              <a href={href('#contacto')} className="text-nota text-stone-400 hover:text-brand-400 transition-colors">
                 Contacto
               </a>
-              <a href="/nosotros" className="text-sm text-stone-400 hover:text-brand-400 transition-colors">
+              <a href="/nosotros" className="text-nota text-stone-400 hover:text-brand-400 transition-colors">
                 Nosotros
               </a>
               <a
@@ -72,7 +72,7 @@ export default function Navbar() {
                 data-ubicacion="navbar"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 text-sm font-semibold px-6 py-2 rounded-lg transition-all hover:shadow-lg hover:shadow-brand-400/20"
+                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 text-nota font-semibold px-6 py-2 rounded-lg transition-all hover:shadow-lg hover:shadow-brand-400/20"
               >
                 {WA_ICON}
                 Pedir catálogo
@@ -118,7 +118,7 @@ export default function Navbar() {
               key={h}
               href={h}
               onClick={closeMenu}
-              className="text-lg text-stone-300 hover:text-brand-400 transition-colors"
+              className="text-cuerpo text-stone-300 hover:text-brand-400 transition-colors"
             >
               {label}
             </a>
@@ -129,7 +129,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
-            className="inline-flex items-center justify-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-semibold px-6 py-4 rounded-lg transition-all mt-2"
+            className="inline-flex items-center justify-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 text-cuerpo font-semibold px-6 py-4 rounded-lg transition-all mt-2"
           >
             {WA_ICON}
             Pedir Precio

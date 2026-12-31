@@ -14,20 +14,20 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="space-y-8">
 
-            <h1 className="text-3xl sm:text-4xl font-semibold leading-tight tracking-tight">
+            <h1 className="text-titulo font-semibold tracking-tight">
               Equipá tu local con las{' '}
               <span className="text-brand-400">mejores bombillas</span> del mercado.
             </h1>
 
             {/* El dato que decide la compra mayorista va primero y más grande */}
             <div>
-              <p className="text-stone-400 text-lg">Pedido mínimo</p>
-              <p className="text-8xl font-semibold leading-none tracking-tighter">
-                50<span className="text-3xl text-stone-400 tracking-tight ml-2">unidades</span>
+              <p className="text-stone-400 text-cuerpo">Pedido mínimo</p>
+              <p className="text-dato font-semibold tracking-tighter">
+                50<span className="text-titulo text-stone-400 tracking-tight ml-2">unidades</span>
               </p>
             </div>
 
-            <p className="text-stone-400 text-lg leading-relaxed max-w-xl">
+            <p className="text-stone-400 text-cuerpo max-w-xl">
               Venta directa de fábrica para distribuidores y comercios, en acero inoxidable 304 de
               primera calidad. Surtí los modelos como quieras.
             </p>
@@ -38,14 +38,14 @@ export default function HeroSection() {
                 data-ubicacion="hero"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-bold px-8 py-4 rounded-xl transition-all hover:shadow-xl hover:shadow-brand-400/25 hover:-translate-y-0.5 text-base"
+                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-500 text-surface-950 font-semibold px-8 py-4 rounded-xl transition-all hover:shadow-xl hover:shadow-brand-400/25 hover:-translate-y-0.5 text-cuerpo"
               >
                 {WA_ICON_SM}
                 Solicitar catálogo
               </a>
               <a
                 href="#catalogo"
-                className="inline-flex items-center text-stone-300 hover:text-brand-400 font-semibold px-4 py-4 transition-colors text-base"
+                className="inline-flex items-center text-stone-300 hover:text-brand-400 font-semibold px-4 py-4 transition-colors text-cuerpo"
               >
                 Ver modelos y precios
               </a>
@@ -108,8 +108,8 @@ export default function HeroSection() {
                 {icon}
               </div>
               <div>
-                <p className="font-semibold text-white text-sm">{title}</p>
-                <p className="text-stone-500 text-xs">{sub}</p>
+                <p className="font-semibold text-white text-nota">{title}</p>
+                <p className="text-stone-400 text-nota">{sub}</p>
               </div>
             </div>
           ))}

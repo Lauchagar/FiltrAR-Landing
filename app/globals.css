@@ -61,19 +61,61 @@ body {
   transform: translateY(0);
 }
 
-/* Foto del hero a pantalla completa: se oscurece donde va el texto */
+/* Foto del hero a pantalla completa: se oscurece donde va el texto y abajo se
+   desvanece para que siga la luz ambiental de la página */
+.hero-foto {
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+}
 .hero-foto::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(10, 9, 8, 0.86) 0%, rgba(10, 9, 8, 0.68) 40%, rgba(10, 9, 8, 0) 62%, rgba(10, 9, 8, 0.2) 80%, #0A0908 100%);
+  background: linear-gradient(to bottom, rgba(10, 9, 8, 0.8) 0%, rgba(10, 9, 8, 0.6) 36%, rgba(10, 9, 8, 0) 56%);
 }
 @media (min-width: 1024px) {
   .hero-foto::after {
     background:
       linear-gradient(to right, #0A0908 0%, rgba(10, 9, 8, 0.72) 28%, rgba(10, 9, 8, 0) 60%),
-      linear-gradient(to bottom, rgba(10, 9, 8, 0.7) 0%, rgba(10, 9, 8, 0) 20%, rgba(10, 9, 8, 0) 80%, #0A0908 100%);
+      linear-gradient(to bottom, rgba(10, 9, 8, 0.7) 0%, rgba(10, 9, 8, 0) 20%);
   }
+}
+
+/* Luz ambiental: una lámpara cálida sobre las fotos y su reflejo en el resto de la
+   página. Solo gradientes (sin filter: blur) para que no pese en celulares. */
+.luz-foto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* Centro casi blanco a propósito: el acero tiene que verse plateado, no bronce */
+  background: radial-gradient(85% 75% at 65% 42%, #FFF8EC 0%, #F2DCC0 38%, #A8765A 72%, #4A2A20 100%);
+  mix-blend-mode: multiply;
+}
+.hero-foto::after {
+  z-index: 1;
+}
+.luz-ambiental {
+  background-image:
+    radial-gradient(min(900px, 130vw) 720px at 88% 20%, rgba(214, 138, 62, 0.20), transparent 70%),
+    radial-gradient(min(900px, 130vw) 720px at 8% 38%, rgba(140, 66, 58, 0.22), transparent 70%),
+    radial-gradient(min(900px, 130vw) 720px at 90% 56%, rgba(214, 138, 62, 0.18), transparent 70%),
+    radial-gradient(min(900px, 130vw) 720px at 10% 74%, rgba(140, 66, 58, 0.20), transparent 70%),
+    radial-gradient(min(1000px, 140vw) 640px at 50% 94%, rgba(214, 138, 62, 0.22), transparent 70%);
+}
+
+/* Las fotos de producto están en penumbra y se encienden al pasar el mouse */
+@media (hover: hover) {
+  .product-card img {
+    filter: brightness(0.86) saturate(1.08);
+  }
+  .product-card:hover img {
+    filter: none;
+  }
+}
+.product-card:hover {
+  box-shadow: 0 24px 64px -16px rgba(214, 138, 62, 0.35);
 }
 
 /* Vidrio en capas: paneles que flotan sobre una foto o sobre la luz ambiental.
@@ -107,7 +149,7 @@ body {
 
 /* Product card image zoom */
 .product-card img {
-  transition: transform 0.5s ease;
+  transition: transform 0.5s ease, filter 0.5s ease;
 }
 .product-card:hover img {
   transform: scale(1.05);

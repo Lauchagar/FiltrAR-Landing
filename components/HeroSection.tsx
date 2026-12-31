@@ -19,7 +19,7 @@ export default function HeroSection() {
   return (
     <section className="relative isolate min-h-svh flex flex-col overflow-hidden">
       {/* La foto ocupa toda la pantalla; en escritorio se funde con el fondo a la izquierda */}
-      <div className="hero-foto absolute inset-0 -z-10 lg:left-1/4">
+      <div className="hero-foto luz-foto absolute inset-0 -z-10 lg:left-1/4">
         <Image
           src="/hero.webp"
           alt="Seis modelos de bombillas de acero inoxidable para mate sobre una mesa de madera"
@@ -32,7 +32,7 @@ export default function HeroSection() {
       </div>
 
       <div className="flex-1 flex flex-col max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-24">
-        <div className="space-y-8 max-w-xl mb-24 lg:my-auto">
+        <div className="space-y-8 max-w-xl mb-24 lg:my-auto lg:pb-8">
           <h1 className="text-titulo font-semibold tracking-tight">
             Equipá tu local con las{' '}
             <span className="text-brand-300">mejores bombillas</span> del mercado.
@@ -50,7 +50,7 @@ export default function HeroSection() {
         <div className="mt-auto lg:mt-0 vidrio rounded-3xl p-6 lg:p-8 grid lg:grid-cols-2 gap-6 lg:gap-16 lg:items-center">
           <dl className="grid grid-cols-3 divide-x divide-white/15 border-b lg:border-b-0 border-white/15 pb-6 lg:pb-0 lg:order-last">
             {DATOS.map(({ etiqueta, valor, detalle }) => (
-              <div key={etiqueta} className="px-4 first:pl-0 last:pr-0">
+              <div key={etiqueta} className="px-2 sm:px-4 first:pl-0 last:pr-0">
                 <dt className="text-stone-300 text-nota">{etiqueta}</dt>
                 <dd className="text-white text-nota sm:text-cuerpo font-semibold">{valor}</dd>
                 <dd className="hidden sm:block text-stone-300 text-nota mt-2">{detalle}</dd>

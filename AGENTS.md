@@ -31,6 +31,7 @@ app/
 components/             un componente por archivo, PascalCase, export default
   CatalogoCalculadora   carrito + verificación de precio + link WhatsApp (client); lee ?p=<id> de window.location para resaltar
   ModelosDestacados     server: 3 productos fijos (DESTACADOS_IDS) en la home
+  ImagenCarousel        fotos con flechas y puntos; `puntosArriba` si un panel tapa la parte de abajo
   PriceModal            modal cuando cambió un precio
 lib/baserow.ts          tipos Baserow, fetchProductos({ fresco? }) (server-only), toPublico()
                         por defecto cacheado 60 s; { fresco: true } = no-store, solo para verificar-precio
@@ -45,11 +46,17 @@ public/productos/PNNN/  imágenes por producto: carpeta = id Baserow con padding
 
 ## Convenciones
 - Código, nombres, comentarios, UI y commits en **español** (es-AR, voseo: "Armá", "Intentá").
+- Ramas: los cambios visuales van primero a `prueba` (Vercel genera un preview) y pasan a `main` recién con el OK del dueño.
 - Commits: Conventional Commits en español (`feat:`, `fix:`, `perf:`, `chore:`, `SEO:`, `assets:`).
 - Estilo: comillas simples, sin punto y coma (salvo archivos generados por create-next-app), imports con alias `@/`.
 - Server Components por defecto; `'use client'` solo en componentes interactivos.
 - **Seguridad de precios:** nunca enviar al cliente `Costo_Proveedor` ni `Margen_Ganancia`. Todo dato de Baserow pasa por `toPublico()`. `fetchProductos()` nunca desde un Client Component.
 - Precios: `Number(...)` al leer de Baserow; formatear con `toLocaleString('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 })`.
+- Diseño de la landing (tokens y clases en `app/globals.css`):
+  - Solo cuatro tamaños de letra: `text-dato` (88 px, un solo número por pantalla), `text-titulo`, `text-cuerpo` (17 px), `text-nota` (13 px). Pesos: 400 y 600.
+  - Márgenes, rellenos y separaciones en múltiplos de 8 px (Tailwind: 2, 4, 6, 8, 10, 12, 16, 24).
+  - Un solo botón dorado por bloque; la acción secundaria va como texto.
+  - `.vidrio` para paneles sobre foto o luz; `.luz-foto` tiñe fotos de ambiente (el acero debe seguir viéndose plateado); `.luz-ambiental` es el fondo de `main` en la home.
 - Imágenes: WebP comprimido, `next/image` con `sizes`; `priority`/`fetchPriority="high"` solo above-the-fold, resto lazy.
 - Constantes de negocio duplicadas en varios archivos (buscar y cambiar en todos):
   - Número WhatsApp `5491178238318` → `grep -rn 5491178238318 app components`

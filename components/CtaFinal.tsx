@@ -8,14 +8,15 @@ export default function CtaFinal() {
     <section id="contacto" className="py-16 lg:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative isolate overflow-hidden rounded-3xl p-4 sm:p-12 lg:p-16">
-          <Image
-            src="/productos/P003/1.webp"
-            alt=""
-            fill
-            sizes="(max-width: 896px) 100vw, 832px"
-            className="object-cover -z-20"
-          />
-          <div className="absolute inset-0 -z-10 bg-surface-950/30" />
+          <div className="luz-foto absolute inset-0 -z-10">
+            <Image
+              src="/productos/P003/1.webp"
+              alt=""
+              fill
+              sizes="(max-width: 896px) 100vw, 832px"
+              className="object-cover"
+            />
+          </div>
           <div className="vidrio rounded-3xl px-6 py-12 sm:p-12 text-center">
             <h2 className="text-titulo font-semibold">
               ¿Listo para aumentar tus ventas?

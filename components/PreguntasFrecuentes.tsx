@@ -27,11 +27,11 @@ export default function PreguntasFrecuentes() {
           <p className="text-stone-400 mt-4 text-cuerpo">Todo lo que necesitás saber antes de hacer tu pedido.</p>
         </div>
 
-        <div className="space-y-4">
+        <div className="vidrio rounded-3xl divide-y divide-white/10 overflow-hidden">
           {PREGUNTAS_FRECUENTES.map(({ pregunta, respuesta }) => (
             <details
               key={pregunta}
-              className="group bg-surface-800/60 border border-surface-600/50 rounded-2xl open:border-brand-400/40 transition-colors"
+              className="group open:bg-white/5 transition-colors"
             >
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-6 [&::-webkit-details-marker]:hidden">
                 <h3 className="font-semibold text-white text-cuerpo">{pregunta}</h3>

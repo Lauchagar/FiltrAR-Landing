@@ -47,7 +47,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="mt-auto lg:mt-0 rounded-3xl bg-surface-800 p-6 lg:p-8 grid lg:grid-cols-2 gap-6 lg:gap-16 lg:items-center">
+        <div className="mt-auto lg:mt-0 vidrio rounded-3xl p-6 lg:p-8 grid lg:grid-cols-2 gap-6 lg:gap-16 lg:items-center">
           <dl className="grid grid-cols-3 divide-x divide-white/15 border-b lg:border-b-0 border-white/15 pb-6 lg:pb-0 lg:order-last">
             {DATOS.map(({ etiqueta, valor, detalle }) => (
               <div key={etiqueta} className="px-4 first:pl-0 last:pr-0">

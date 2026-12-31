@@ -51,7 +51,7 @@ export default async function ModelosDestacados() {
                   <div className="absolute inset-0 bg-gradient-to-t from-surface-800 to-transparent to-30% pointer-events-none" />
                 </div>
                 {/* El panel se monta sobre la foto sin tapar la bombilla */}
-                <div className="relative -mt-24 mx-4 mb-4 rounded-2xl bg-surface-700 p-4">
+                <div className="relative -mt-24 mx-4 mb-4 vidrio rounded-2xl p-4">
                   <h3 className="text-stone-300 text-cuerpo">{producto.nombre}</h3>
                   <p className="text-white text-titulo font-semibold tracking-tight">
                     {formatARS(producto.precio)}

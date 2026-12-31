@@ -30,7 +30,7 @@ export default function ComoFunciona() {
   return (
     <section id="como-funciona" className="py-16 lg:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-surface-800/80 border border-surface-600/50 rounded-3xl p-8 sm:p-12 lg:p-16">
+        <div className="vidrio rounded-3xl p-8 sm:p-12 lg:p-16">
           <div className="text-center mb-12">
             <h2 className="text-titulo font-semibold">¿Cómo hacer tu pedido?</h2>
             <p className="text-stone-400 mt-4 text-cuerpo">Proceso simple y directo, pensado para mayoristas.</p>

@@ -45,7 +45,7 @@ export default function VentajasMayoristas() {
           {ventajas.map(({ dato, unidad, titulo, texto }) => (
             <div
               key={titulo}
-              className="bg-surface-800/40 border border-surface-600/30 rounded-2xl p-6 card-glow transition-all"
+              className="vidrio rounded-2xl p-6 card-glow transition-all"
             >
               <p className="text-titulo font-semibold tracking-tight text-white mb-4">
                 {dato}

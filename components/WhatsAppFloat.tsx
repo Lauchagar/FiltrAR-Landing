@@ -38,7 +38,8 @@ export default function WhatsAppFloat() {
     return () => window.removeEventListener('catalogo-unidades', handler)
   }, [isCatalogo])
 
-  const hiddenOnMobileCatalogo = isCatalogo && catalogoHasUnits
+  // La barra del pedido ya tiene su botón de WhatsApp: el flotante la taparía
+  const ocultoPorPedido = isCatalogo && catalogoHasUnits
 
   return (
     <a
@@ -47,7 +48,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
-      className={`fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#1fb855] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-xl shadow-[#25D366]/30 transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:shadow-[#25D366]/40 animate-pulse-soft ${hiddenOnMobileCatalogo ? 'hidden sm:flex' : ''}`}
+      className={`fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#1fb855] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-xl shadow-[#25D366]/30 transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:shadow-[#25D366]/40 animate-pulse-soft ${ocultoPorPedido ? 'hidden' : ''}`}
       style={{ opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none' }}
     >
       <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">

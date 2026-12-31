@@ -173,27 +173,26 @@ export default function CatalogoCalculadora({ productos, imagenes }: Props) {
   const showFixed = totalUnidades > 0 && !staticInView
 
   const barraContenido = (
-    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-      <div className="flex items-center gap-4 sm:gap-6">
+    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="flex items-end justify-between sm:justify-start gap-4 sm:gap-8">
         <div>
-          <p className="text-stone-500 text-xs">Total estimado</p>
-          <p className="text-2xl font-black text-white leading-tight">{formatARS(totalPrecio)}</p>
+          <p className="text-stone-300 text-nota">Total estimado</p>
+          <p className="text-titulo font-semibold tracking-tight text-white">{formatARS(totalPrecio)}</p>
         </div>
-        <div className="h-10 w-px bg-surface-600/60" />
-        <div>
-          <p className={`text-xs sm:text-sm font-medium ${pedidoValido ? 'text-brand-400' : 'text-stone-400'}`}>
+        <div className="text-right sm:text-left">
+          <p className={`text-nota sm:text-cuerpo text-balance font-semibold ${pedidoValido ? 'text-brand-300' : 'text-white'}`}>
             {pedidoValido
-              ? `✓ ${totalUnidades} unidades — listo para pedir`
+              ? `✓ ${totalUnidades} unidades, listo para pedir`
               : `Faltan ${faltanUnidades} u. para el mínimo de ${MIN_UNIDADES}`}
           </p>
-          <p className="text-stone-600 text-xs mt-0.5 hidden sm:block">Precio confirmado por el vendedor vía WhatsApp</p>
+          <p className="text-stone-300 text-nota hidden sm:block">Precio confirmado por el vendedor vía WhatsApp</p>
         </div>
       </div>
 
       <button
         onClick={handlePedir}
         disabled={!pedidoValido || enviando}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1fb855] disabled:bg-surface-600 disabled:cursor-not-allowed text-white font-bold text-sm px-6 py-3 rounded-xl transition-all hover:shadow-lg hover:shadow-[#25D366]/25"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 shrink-0 bg-[#25D366] hover:bg-[#1fb855] disabled:bg-white/10 disabled:text-stone-300 disabled:cursor-not-allowed text-white font-semibold text-cuerpo px-6 py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-[#25D366]/25"
       >
         {enviando ? (
           <>
@@ -214,9 +213,9 @@ export default function CatalogoCalculadora({ productos, imagenes }: Props) {
   )
 
   const barraProgreso = (
-    <div className="h-1 bg-surface-700 rounded-full overflow-hidden mb-4">
+    <div className="h-1 bg-white/15 rounded-full overflow-hidden mb-4">
       <div
-        className={`h-full transition-all duration-500 rounded-full ${pedidoValido ? 'bg-brand-400' : 'bg-brand-600'}`}
+        className={`h-full transition-all duration-500 rounded-full ${pedidoValido ? 'bg-brand-300' : 'bg-brand-400'}`}
         style={{ width: `${progreso}%` }}
       />
     </div>
@@ -236,65 +235,64 @@ export default function CatalogoCalculadora({ productos, imagenes }: Props) {
             <div
               key={p.id}
               ref={(el) => { if (el) cardRefs.current.set(p.id, el) }}
-              className={`group bg-surface-800/60 border rounded-2xl overflow-hidden transition-all duration-300 flex flex-col ${
-                cantidad > 0
-                  ? 'border-brand-400/60 shadow-lg shadow-brand-400/10'
-                  : 'border-surface-600/50 hover:border-surface-500/60'
+              className={`product-card rounded-3xl overflow-hidden bg-surface-800 border transition-all duration-300 flex flex-col ${
+                cantidad > 0 ? 'border-brand-400/70' : 'border-transparent'
               }`}
             >
               {/* Imagen */}
-              <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-amber-900/20 to-surface-700">
+              <div className="relative aspect-square sm:aspect-[4/5] overflow-hidden">
                 <ImagenCarousel
                   imagenes={imagenesProd}
                   alt={p.nombre}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   priority={isAboveFold}
+                  puntosArriba
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-surface-900/70 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-surface-800 to-transparent to-30% pointer-events-none" />
                 {cantidad > 0 && (
-                  <div className="absolute top-3 right-3 bg-brand-400 text-surface-950 text-xs font-bold px-2.5 py-1 rounded-full z-10">
+                  <div className="absolute top-4 right-4 bg-brand-400 text-surface-950 text-nota font-semibold px-2 rounded-full z-10">
                     {cantidad} u.
                   </div>
                 )}
               </div>
 
-              {/* Info */}
-              <div className="p-5 flex flex-col flex-1 gap-3">
-                <div className="flex-1">
-                  <h3 className="text-base font-bold text-white leading-tight">{p.nombre}</h3>
-                  <p className={`text-stone-500 text-sm mt-1.5 leading-relaxed ${expanded ? '' : 'line-clamp-2'}`}>
+              {/* Info: el panel se monta sobre la foto sin tapar la bombilla */}
+              <div className="relative -mt-16 sm:-mt-24 mx-4 mb-4 vidrio rounded-2xl p-4 flex flex-col flex-1">
+                <h3 className="text-stone-300 text-cuerpo">{p.nombre}</h3>
+                <p className="text-white text-titulo font-semibold tracking-tight">
+                  {formatARS(p.precio)}
+                  <span className="text-stone-300 text-nota font-normal tracking-normal ml-2">por unidad</span>
+                </p>
+                <div className="flex-1 mt-2">
+                  <p className={`text-stone-300 text-nota ${expanded ? '' : 'line-clamp-2'}`}>
                     {p.descripcion}
                   </p>
                   {descLarga && (
                     <button
                       onClick={() => toggleExpanded(p.id)}
-                      className="text-brand-400/70 hover:text-brand-400 text-xs mt-1 transition-colors"
+                      aria-expanded={expanded}
+                      className="text-brand-300 hover:text-brand-200 text-nota py-2 transition-colors"
                     >
                       {expanded ? 'Ver menos ↑' : 'Ver más ↓'}
                     </button>
                   )}
                 </div>
 
-                {/* Precio + contador */}
-                <div className="pt-3 border-t border-surface-600/40 flex items-center justify-between gap-3">
+                {/* Subtotal + contador */}
+                <div className="mt-4 pt-4 border-t border-white/15 flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-brand-400 font-bold text-lg leading-tight">
-                      {formatARS(p.precio)}
-                      <span className="text-stone-500 text-xs font-normal ml-1">/ u.</span>
-                    </p>
+                    <p className="text-stone-300 text-nota">{cantidad > 0 ? 'Subtotal' : 'Unidades'}</p>
                     {cantidad > 0 && (
-                      <p className="text-stone-500 text-xs mt-0.5">
-                        = {formatARS(cantidad * p.precio)}
-                      </p>
+                      <p className="text-white text-nota font-semibold">{formatARS(cantidad * p.precio)}</p>
                     )}
                   </div>
 
                   {/* Contador +/- */}
-                  <div className="flex items-center border border-surface-600/60 rounded-xl overflow-hidden shrink-0">
+                  <div className="flex items-center border border-white/15 rounded-xl overflow-hidden shrink-0">
                     <button
                       onClick={() => cambiarCantidad(p.id, cantidad - 1)}
                       disabled={cantidad === 0}
-                      className="w-9 h-9 flex items-center justify-center text-stone-400 hover:text-white hover:bg-surface-700/60 disabled:opacity-30 disabled:cursor-not-allowed transition-all font-bold text-lg"
+                      className="w-10 h-12 flex items-center justify-center text-white hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all font-semibold text-cuerpo"
                       aria-label={`Restar ${p.nombre}`}
                     >
                       −
@@ -305,12 +303,12 @@ export default function CatalogoCalculadora({ productos, imagenes }: Props) {
                       value={cantidad}
                       onFocus={(e) => e.target.select()}
                       onChange={(e) => cambiarCantidad(p.id, parseInt(e.target.value) || 0)}
-                      className="w-12 h-9 text-center bg-surface-700/40 text-white font-bold text-sm border-x border-surface-600/60 focus:outline-none focus:bg-surface-700"
+                      className="w-12 h-12 text-center bg-white/5 text-white font-semibold text-cuerpo border-x border-white/15 focus:outline-none focus:bg-white/15"
                       aria-label={`Cantidad de ${p.nombre}`}
                     />
                     <button
                       onClick={() => cambiarCantidad(p.id, cantidad + 1)}
-                      className="w-9 h-9 flex items-center justify-center text-stone-400 hover:text-white hover:bg-surface-700/60 transition-all font-bold text-lg"
+                      className="w-10 h-12 flex items-center justify-center text-white hover:bg-white/10 transition-all font-semibold text-cuerpo"
                       aria-label={`Sumar ${p.nombre}`}
                     >
                       +
@@ -325,7 +323,7 @@ export default function CatalogoCalculadora({ productos, imagenes }: Props) {
 
       {/* Error */}
       {error && (
-        <div className="mt-6 bg-red-500/10 border border-red-500/30 text-red-400 text-sm px-4 py-3 rounded-xl">
+        <div className="mt-6 vidrio text-red-300 text-cuerpo p-4 rounded-2xl">
           {error}
         </div>
       )}
@@ -333,7 +331,7 @@ export default function CatalogoCalculadora({ productos, imagenes }: Props) {
       {/* Resumen estático al final del grid — siempre renderizado para el observer */}
       <div
         ref={staticBarRef}
-        className={`mt-8 bg-surface-800/80 border border-surface-600/50 rounded-2xl p-5 transition-all duration-300 ${
+        className={`mt-8 vidrio rounded-3xl p-4 sm:p-6 transition-all duration-300 ${
           totalUnidades > 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >
@@ -343,20 +341,13 @@ export default function CatalogoCalculadora({ productos, imagenes }: Props) {
 
       {/* Barra fija — visible cuando hay unidades Y el resumen estático no está en pantalla */}
       <div
-        className={`fixed bottom-0 left-0 right-0 z-40 transition-all duration-300 ${
-          showFixed ? 'translate-y-0' : 'translate-y-full'
+        className={`fixed bottom-4 inset-x-4 z-40 transition-all duration-300 ${
+          showFixed ? 'translate-y-0' : 'invisible translate-y-[calc(100%+2rem)]'
         }`}
       >
-        <div className="h-1 bg-surface-700">
-          <div
-            className={`h-full transition-all duration-500 ${pedidoValido ? 'bg-brand-400' : 'bg-brand-600'}`}
-            style={{ width: `${progreso}%` }}
-          />
-        </div>
-        <div className="bg-surface-800/95 backdrop-blur-md border-t border-surface-600/60 px-4 py-4">
-          <div className="max-w-7xl mx-auto">
-            {barraContenido}
-          </div>
+        <div className="max-w-7xl mx-auto vidrio rounded-3xl p-4">
+          {barraProgreso}
+          {barraContenido}
         </div>
       </div>
 

@@ -21,7 +21,7 @@
 
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
-  /* Escala tipográfica de la landing: solo estos cuatro tamaños */
+  /* Escala tipográfica del sitio: solo estos cuatro tamaños */
   --text-dato: 5.5rem;      /* 88 px: el número que importa */
   --text-dato--line-height: 5.5rem;
   --text-titulo: clamp(2rem, 1.625rem + 1.5vw, 2.5rem);
@@ -72,6 +72,10 @@ body {
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, rgba(10, 9, 8, 0.8) 0%, rgba(10, 9, 8, 0.6) 36%, rgba(10, 9, 8, 0) 56%);
+}
+/* Encabezados bajos (catálogo, nosotros): en celular el texto ocupa toda la foto */
+.hero-foto-baja::after {
+  background: linear-gradient(to bottom, rgba(10, 9, 8, 0.8) 0%, rgba(10, 9, 8, 0.68) 100%);
 }
 @media (min-width: 1024px) {
   .hero-foto::after {

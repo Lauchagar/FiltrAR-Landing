@@ -235,8 +235,8 @@ export default function CatalogoCalculadora({ productos, imagenes }: Props) {
             <div
               key={p.id}
               ref={(el) => { if (el) cardRefs.current.set(p.id, el) }}
-              className={`product-card rounded-3xl overflow-hidden bg-surface-800 border transition-all duration-300 flex flex-col ${
-                cantidad > 0 ? 'border-brand-400/70' : 'border-transparent'
+              className={`product-card zoom-por-unidades rounded-3xl overflow-hidden bg-surface-800 border transition-all duration-300 flex flex-col ${
+                cantidad > 0 ? 'con-unidades border-brand-400/70' : 'border-transparent'
               }`}
             >
               {/* Imagen */}

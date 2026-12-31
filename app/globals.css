@@ -155,7 +155,10 @@ body {
 .product-card img {
   transition: transform 0.5s ease, filter 0.5s ease;
 }
-.product-card:hover img {
+/* En la home el zoom es al pasar el mouse. En el catálogo depende solo de si el
+   producto tiene unidades: en celular el :hover queda pegado al tocar un botón. */
+.product-card:not(.zoom-por-unidades):hover img,
+.zoom-por-unidades.con-unidades img {
   transform: scale(1.05);
 }
 

@@ -27,20 +27,9 @@ export default async function ModelosDestacados() {
   return (
     <section id="catalogo" className="py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
-          <div>
-            <h2 className="text-3xl sm:text-4xl font-bold">Modelos Destacados</h2>
-            <p className="text-stone-500 mt-2">Los más elegidos por los clientes.</p>
-          </div>
-          <a
-            href="/catalogo"
-            className="text-brand-400 hover:text-brand-300 text-sm font-semibold flex items-center gap-1 transition-colors shrink-0"
-          >
-            Ver catálogo completo
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </a>
+        <div className="mb-12">
+          <h2 className="text-3xl sm:text-4xl font-bold">Modelos Destacados</h2>
+          <p className="text-stone-500 mt-2">Los más elegidos por los clientes.</p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -62,12 +51,11 @@ export default async function ModelosDestacados() {
                   <div className="absolute inset-0 bg-gradient-to-t from-surface-900/60 via-transparent to-transparent pointer-events-none" />
                 </div>
                 <div className="p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg font-bold text-white leading-tight">{producto.nombre}</h3>
-                    <span className="text-brand-400 font-bold text-base shrink-0">
-                      {formatARS(producto.precio)}
-                    </span>
-                  </div>
+                  <h3 className="text-stone-300 text-base">{producto.nombre}</h3>
+                  <p className="text-white text-3xl font-semibold tracking-tight mt-1">
+                    {formatARS(producto.precio)}
+                    <span className="text-stone-400 text-base font-normal tracking-normal ml-2">por unidad</span>
+                  </p>
                   <p className="text-stone-500 text-sm mt-2 leading-relaxed line-clamp-2">{producto.descripcion}</p>
                   <p className="text-brand-400/70 text-xs mt-3 font-medium group-hover:text-brand-400 transition-colors">
                     Ver en catálogo →

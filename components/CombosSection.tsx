@@ -33,10 +33,9 @@ export default function CombosSection() {
               {WA_ICON}
               Armar mi combo por WhatsApp
             </a>
-            <span className="text-stone-500 text-sm font-medium">o</span>
             <a
               href="/catalogo"
-              className="inline-flex items-center gap-2 bg-surface-700/60 hover:bg-surface-600/60 border border-surface-600/60 hover:border-brand-400/40 text-white font-bold px-6 py-3.5 rounded-xl transition-all hover:shadow-lg hover:-translate-y-0.5 text-sm"
+              className="inline-flex items-center gap-2 text-stone-300 hover:text-brand-400 font-semibold px-4 py-3.5 transition-colors text-sm"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />

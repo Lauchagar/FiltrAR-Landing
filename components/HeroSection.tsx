@@ -14,19 +14,25 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="space-y-8">
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-semibold leading-tight tracking-tight">
               Equipá tu local con las{' '}
-              <span className="text-brand-400 italic">mejores bombillas</span>{' '}
-              del mercado.
+              <span className="text-brand-400">mejores bombillas</span> del mercado.
             </h1>
 
-            <p className="text-stone-400 text-lg sm:text-xl leading-relaxed max-w-xl">
-              Venta directa de fábrica para distribuidores y comercios. Alta calidad en acero inoxidable
-              304 de primera calidad.{' '}
-              <strong className="text-white font-semibold">Pedido mínimo 50 unidades.</strong>
+            {/* El dato que decide la compra mayorista va primero y más grande */}
+            <div>
+              <p className="text-stone-400 text-lg">Pedido mínimo</p>
+              <p className="text-8xl font-semibold leading-none tracking-tighter">
+                50<span className="text-3xl text-stone-400 tracking-tight ml-3">unidades</span>
+              </p>
+            </div>
+
+            <p className="text-stone-400 text-lg leading-relaxed max-w-xl">
+              Venta directa de fábrica para distribuidores y comercios, en acero inoxidable 304 de
+              primera calidad. Surtí los modelos como quieras.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <a
                 href={WA_PRECIOS}
                 data-ubicacion="hero"
@@ -39,9 +45,9 @@ export default function HeroSection() {
               </a>
               <a
                 href="#catalogo"
-                className="inline-flex items-center gap-2 border border-stone-600 hover:border-brand-400/50 text-white font-semibold px-7 py-4 rounded-xl transition-all hover:bg-brand-400/5 text-base"
+                className="inline-flex items-center text-stone-300 hover:text-brand-400 font-semibold px-4 py-4 transition-colors text-base"
               >
-                Ver Catálogo
+                Ver modelos y precios
               </a>
             </div>
           </div>
